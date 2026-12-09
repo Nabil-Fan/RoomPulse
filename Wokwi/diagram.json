@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "author": "RoomPulse",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -160.92,
+      "left": -341.1,
+      "rotate": 270,
+      "attrs": { "delayTime": "3" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -16, "left": -364, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ira",
+      "top": 76.8,
+      "left": -355.2,
+      "attrs": { "text": "IR A (Luar - GPIO32)" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "ir_a",
+      "top": 107.4,
+      "left": -282.1,
+      "rotate": 270,
+      "attrs": { "value": "1", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_irb",
+      "top": 163.2,
+      "left": -364.8,
+      "attrs": { "text": "IR B (Dalam - GPIO33)" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "ir_b",
+      "top": 193.8,
+      "left": -282.1,
+      "rotate": 270,
+      "attrs": { "value": "1", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -239.7,
+      "left": 13.8,
+      "attrs": { "temperature": "28.0", "humidity": "65.0" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 0.2, "left": 230.4, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 71.15,
+      "left": 432,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_lampu",
+      "top": -13.2,
+      "left": 493.4,
+      "attrs": { "color": "yellow", "label": "Lampu DC (IN1)" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 134.6, "left": 268.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 224.75,
+      "left": 432,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_kipas",
+      "top": 150,
+      "left": 503,
+      "attrs": { "color": "cyan", "label": "Kipas DC (IN2)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -64,
+      "left": 420,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_status",
+      "top": -100,
+      "left": 493.4,
+      "attrs": { "color": "green", "label": "Status (GPIO2)" }
+    }
+  ],
+  "connections": [
+    [ "pir:VCC", "esp:5V", "red", [ "h124.8", "v345.6", "h124.8", "v-38.4" ] ],
+    [ "pir:OUT", "esp:27", "orange", [ "h172.8", "v240.14", "h81.41" ] ],
+    [ "pir:GND", "esp:GND.1", "black", [ "h211.2", "v278.66" ] ],
+    [ "ir_a:1", "esp:GND.1", "black", [ "h211.2", "v19.2" ] ],
+    [ "ir_a:3", "esp:3V3", "#8f4814", [ "h220.8", "v-86.6" ] ],
+    [ "ir_a:2", "esp:32", "blue", [ "h163.2", "v-38.5" ] ],
+    [ "ir_b:1", "esp:GND.1", "black", [ "h211.2", "v-67.2" ] ],
+    [ "ir_b:3", "esp:3V3", "#8f4814", [ "h220.8", "v-173" ] ],
+    [ "ir_b:2", "esp:33", "cyan", [ "h182.4", "v-115.3" ] ],
+    [ "dht:VCC", "esp:3V3", "#8f4814", [ "h-38.4", "v153.6" ] ],
+    [ "dht:SDA", "esp:4", "violet", [ "v19.2", "h76.9", "v230.4" ] ],
+    [ "dht:GND", "esp:GND.2", "black", [ "v9.6", "h48", "v144" ] ],
+    [ "ldr:VCC", "esp:3V3", "#8f4814", [ "h182.4", "v28.8" ] ],
+    [ "ldr:AO", "esp:34", "purple", [ "h144", "v37.7" ] ],
+    [ "ldr:GND", "esp:GND.1", "black", [ "h153.6", "v143.6" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "h-57.6", "v230.4", "h-172.8", "v-48" ] ],
+    [ "relay1:IN", "esp:26", "yellow", [ "v230.2", "h-240", "v-144" ] ],
+    [ "relay1:GND", "esp:GND.3", "black", [ "h-86.4", "v66.8" ] ],
+    [ "relay1:COM", "esp:5V", "red", [ "h1.2", "v56.2", "h-172.8", "v163.2", "h-172.8", "v-48" ] ],
+    [ "relay1:NO", "r1:1", "white", [] ],
+    [ "r1:2", "led_lampu:A", "white", [] ],
+    [ "led_lampu:C", "esp:GND.3", "black", [ "v76.8", "h-364.4", "v-19.2" ] ],
+    [ "relay2:VCC", "esp:5V", "red", [ "h-96", "v96", "h-172.8", "v-48" ] ],
+    [ "relay2:IN", "esp:25", "green", [ "v71.2", "h-288", "v-138.6" ] ],
+    [ "relay2:GND", "esp:GND.3", "black", [ "h-124.8", "v-77.2" ] ],
+    [ "relay2:COM", "esp:5V", "red", [ "v85", "h-382.8", "v-48" ] ],
+    [ "relay2:NO", "r2:1", "white", [] ],
+    [ "r2:2", "led_kipas:A", "white", [] ],
+    [ "led_kipas:C", "esp:GND.3", "black", [ "v19.2", "h-374", "v-124.8" ] ],
+    [ "esp:2", "r3:1", "#00aa00", [] ],
+    [ "r3:2", "led_status:A", "#00aa00", [] ],
+    [ "led_status:C", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
