@@ -1,4 +1,4 @@
-import sys, csv, time, threading, os, serial
+import sys, csv, time, threading, os, serial, msvcrt
 from common import Features, read
 
 port, session = sys.argv[1], sys.argv[2]
@@ -10,11 +10,31 @@ ser.write(b"R\n"); time.sleep(1); ser.reset_input_buffer()
 label = None
 names = {"a":"ACTIVE", "q":"QUIET_OCCUPIED", "v":"VACANT", "x":None}
 
+
 def keys():
     global label
+    buffer = ""
+
     while True:
-        k = input().strip().lower()
-        if k in names: label = names[k]; print("Label:", label or "JEDA")
+        ch = msvcrt.getwch()
+
+        if ch in ("\r", "\n"):
+            k = buffer.strip().lower()
+            buffer = ""
+
+            if k in names:
+                label = names[k]
+                print("Label:", label or "JEDA")
+
+        elif ch == "\b":
+            buffer = buffer[:-1]
+
+        elif ch == "\x03":
+            break
+
+        else:
+            buffer += ch
+    
 
 threading.Thread(target=keys, daemon=True).start()
 print("a=ACTIVE q=QUIET v=VACANT x=jeda (+Enter). Ctrl+C untuk selesai.")

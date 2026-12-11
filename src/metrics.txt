@@ -1,0 +1,13 @@
+Accuracy: 0.869
+                precision    recall  f1-score   support
+
+        ACTIVE       0.83      1.00      0.91       120
+QUIET_OCCUPIED       0.99      0.68      0.80       152
+        VACANT       0.81      0.99      0.89       110
+
+      accuracy                           0.87       382
+     macro avg       0.88      0.89      0.87       382
+  weighted avg       0.89      0.87      0.86       382
+Salah mati ML (baris): 25
+Salah mati PIR+timer 5 menit (baris): 2
+Kosong dikenali ML: 109 | baseline: 36 dari 110
